@@ -73,6 +73,16 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): erosion, materials, water, sky
+
+`src/world.rs` — hydraulic droplet erosion over the round-1 terrain
+(20,000 droplets: mean slope 0.464 -> 0.366, -21%, deterministic per seed),
+sand/grass/rock/snow material blending by height+slope+moisture (weights sum
+to 1), Gerstner-wave water with surface normals and a buoyancy sampler
+(submerged sphere = full displaced weight, half-submerged in the expected
+band), and an analytic Rayleigh-flavoured sky/day cycle (sun position,
+dusk-warm horizon, ambient 0.50 noon vs 0.05 midnight). 9 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
