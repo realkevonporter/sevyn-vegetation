@@ -1,0 +1,29 @@
+# Rust
+/target/
+**/target/
+Cargo.lock.bak
+
+# Node / JS
+node_modules/
+dist/
+.expo/
+
+# Build outputs
+build/
+out/
+*.o
+*.so
+*.dylib
+*.dll
+
+# Local environments and secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
