@@ -11,7 +11,7 @@ Own parametric vegetation generator replacing SpeedTree — $0, redistributable 
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** SpeedTree (subscription + library fees, created trees not redistributable)
-**Status:** Planned — with Sevyn Engine terrain/vegetation step
+**Status:** Building — parametric generator, terrain, placement, wind, LOD implemented; species library is the trailing axis
 
 ## Better, measurably
 
@@ -22,6 +22,24 @@ $0 at any revenue, generated trees are redistributable open assets, deterministi
 ## Approach
 
 Own L-system/parametric vegetation generator emitting glTF + wind/LOD data with deterministic seeds and provenance metadata, plus a CC0 species pack (Poly Haven/ambientCG/Kenney class). Navmesh needs no replacement: Recast/Detour is already open (zlib).
+
+## Implemented increment (2026-12-26)
+
+- Deterministic seeded terrain (value-noise fBm) with height/slope/
+  moisture sampling.
+- Parametric L-system tree generator: same seed -> identical tree
+  (geometry hash tested), branch segments + leaf cards, generated trees
+  are redistributable open assets.
+- Foliage placement: jittered grid, slope/moisture/altitude rejection,
+  spacing, packed GPU instancing buffer with per-instance wind phase.
+- Wind model (height-squared bend, gusts, phase decorrelation) as CPU
+  reference + WGSL mirror in `shaders/wind.wgsl` (not yet GPU-validated).
+- LOD tiers with branch/leaf counts for tier budgets.
+
+Honest limits: species-library breadth and artist tooling are the
+trailing axis — this is the generator/placement system, not a curated
+library. No CC0 species pack yet, no editor UI, leaf cards are quads
+without art assets.
 
 ## Proof criteria
 

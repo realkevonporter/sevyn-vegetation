@@ -1,0 +1,8 @@
+[package]
+name = "sevyn-vegetation"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Parametric vegetation + terrain: deterministic L-system trees, heightfield terrain, slope/moisture foliage placement, wind model, LOD instancing. No SpeedTree."
+
+[dependencies]
