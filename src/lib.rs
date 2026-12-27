@@ -20,6 +20,8 @@
 //! placement system, not a curated library of species. No CC0 species pack
 //! yet, no editor UI, leaf cards are quads (no alpha-tested art assets).
 
+pub mod world;
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Vec3 {
     pub x: f32,
